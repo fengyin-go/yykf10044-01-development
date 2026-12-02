@@ -3,7 +3,14 @@
     <aside class="app-side">
       <h1 class="app-title">苗木标记本</h1>
       <nav class="nav-list">
-        <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
+        <RouterLink
+          v-for="item in navItems"
+          :key="item.path"
+          :to="item.path"
+          class="nav-item"
+          :data-testid="item.testid ?? `nav-${item.path.replace(/^\//, '') || 'overview'}`"
+        >
+          <span v-if="item.badge" class="nav-badge">{{ item.badge }}</span>
           {{ item.label }}
         </RouterLink>
       </nav>
@@ -18,5 +25,45 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [{ label: "运营概览", path: "/" }, { label: "样地登记", path: "/plot" }, { label: "苗木标记", path: "/seedling" }, { label: "生长记录", path: "/growth" }, { label: "虫害观测", path: "/pest" }, { label: "土壤样本", path: "/soil" }, { label: "现场拍照", path: "/photo" }, { label: "浇水日志", path: "/water" }, { label: "施肥记录", path: "/fertilizer" }, { label: "移栽记录", path: "/transplant" }, { label: "死亡报告", path: "/death" }, { label: "树种目录", path: "/species" }, { label: "供苗记录", path: "/supplier" }, { label: "苗圃分区", path: "/zone" }, { label: "气候记录", path: "/climate" }, { label: "修剪记录", path: "/pruning" }, { label: "支撑桩", path: "/stake" }, { label: "覆根记录", path: "/mulch" }, { label: "根系检查", path: "/root" }, { label: "冠幅测量", path: "/canopy" }, { label: "采种记录", path: "/seed" }]
+type NavItem = { label: string; path: string; testid?: string; badge?: string }
+
+const navItems: NavItem[] = [
+  { label: "接班视图·巡测图", path: "/handover", testid: "nav-handover", badge: "新" },
+  { label: "运营概览", path: "/" },
+  { label: "样地登记", path: "/plot" },
+  { label: "苗木标记", path: "/seedling" },
+  { label: "生长记录", path: "/growth" },
+  { label: "虫害观测", path: "/pest" },
+  { label: "土壤样本", path: "/soil" },
+  { label: "现场拍照", path: "/photo" },
+  { label: "浇水日志", path: "/water" },
+  { label: "施肥记录", path: "/fertilizer" },
+  { label: "移栽记录", path: "/transplant" },
+  { label: "死亡报告", path: "/death" },
+  { label: "树种目录", path: "/species" },
+  { label: "供苗记录", path: "/supplier" },
+  { label: "苗圃分区", path: "/zone" },
+  { label: "气候记录", path: "/climate" },
+  { label: "修剪记录", path: "/pruning" },
+  { label: "支撑桩", path: "/stake" },
+  { label: "覆根记录", path: "/mulch" },
+  { label: "根系检查", path: "/root" },
+  { label: "冠幅测量", path: "/canopy" },
+  { label: "采种记录", path: "/seed" },
+]
 </script>
+
+<style scoped>
+.nav-badge {
+  display: inline-block;
+  margin-right: 6px;
+  background: #d97706;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  border-radius: 999px;
+  padding: 0 6px;
+  vertical-align: 1px;
+}
+</style>

@@ -15,6 +15,9 @@
       </div>
     </header>
 
+    <!-- 生长记录页接入田间交班：补测凭据登记、交班待办（已采纳/待核）与巡测图共用数据层 -->
+    <GrowthHandoverPanel v-if="meta.key === 'growth'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -103,6 +106,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
+import GrowthHandoverPanel from '@/handover/components/GrowthHandoverPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()

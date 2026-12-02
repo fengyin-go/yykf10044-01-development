@@ -45,6 +45,8 @@ export function saveRows(key: string, rows: EntryRow[]): void {
   cache = next
   if (typeof window !== 'undefined' && window.localStorage) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    // 通知生长记录页的交班联动面板重新核对已确认的生长记录。
+    window.dispatchEvent(new Event('nursery-marker:entries-changed'))
   }
 }
 
